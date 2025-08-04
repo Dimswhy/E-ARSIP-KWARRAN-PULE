@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan Arsip Surat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-white p-6">
+
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold">📊 Laporan Surat</h1>
+      <div class="no-print flex gap-3">
+        <button onclick="window.print()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">🖨️ Cetak</button>
+        <a href="index.html" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">🔙 Kembali</a>
+      </div>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-4">
+        <h3 class="text-lg font-semibold">Total Surat Masuk</h3>
+        <p class="text-3xl font-bold mt-2 text-blue-600 dark:text-blue-400">128</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-4">
+        <h3 class="text-lg font-semibold">Total Surat Keluar</h3>
+        <p class="text-3xl font-bold mt-2 text-green-600 dark:text-green-400">96</p>
+      </div>
+    </div>
+
+    <!-- Tabel Surat Masuk -->
+    <h2 class="text-xl font-semibold mb-2">📨 Surat Masuk</h2>
+    <div class="overflow-x-auto mb-8">
+      <table class="min-w-full bg-white dark:bg-gray-800 rounded-md">
+        <thead class="bg-blue-600 text-white">
+          <tr>
+            <th class="px-4 py-2">No</th>
+            <th class="px-4 py-2">Tanggal</th>
+            <th class="px-4 py-2">Nomor Surat</th>
+            <th class="px-4 py-2">Pengirim</th>
+            <th class="px-4 py-2">Perihal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-200 dark:border-gray-700">
+            <td class="px-4 py-2">1</td>
+            <td class="px-4 py-2">2025-08-01</td>
+            <td class="px-4 py-2">001/SM/2025</td>
+            <td class="px-4 py-2">Dinas Pendidikan</td>
+            <td class="px-4 py-2">Undangan Rakor</td>
+          </tr>
+          <!-- Tambahkan baris sesuai data -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tabel Surat Keluar -->
+    <h2 class="text-xl font-semibold mb-2">📤 Surat Keluar</h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white dark:bg-gray-800 rounded-md">
+        <thead class="bg-green-600 text-white">
+          <tr>
+            <th class="px-4 py-2">No</th>
+            <th class="px-4 py-2">Tanggal</th>
+            <th class="px-4 py-2">Nomor Surat</th>
+            <th class="px-4 py-2">Tujuan</th>
+            <th class="px-4 py-2">Perihal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-200 dark:border-gray-700">
+            <td class="px-4 py-2">1</td>
+            <td class="px-4 py-2">2025-08-02</td>
+            <td class="px-4 py-2">010/SK/2025</td>
+            <td class="px-4 py-2">Kwarcab Ponorogo</td>
+            <td class="px-4 py-2">Laporan Kegiatan</td>
+          </tr>
+          <!-- Tambahkan baris sesuai data -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

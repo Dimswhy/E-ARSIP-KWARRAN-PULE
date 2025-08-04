@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surat Keluar - Arsip</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md flex flex-col justify-between">
+    <div>
+      <div class="px-6 py-5 border-b border-gray-200">
+        <h2 class="text-xl font-bold text-blue-700">📁 Arsip Surat</h2>
+      </div>
+      <nav class="flex-1 px-4 py-6 space-y-2">
+        <a href="index.html" class="block px-4 py-2 rounded-lg hover:bg-blue-100 font-medium">🏠 Dashboard</a>
+        <div class="relative">
+          <button onclick="toggleDropdown()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-blue-100 font-medium flex justify-between items-center">
+            📨 Arsip Surat
+            <svg id="dropdown-icon" class="w-4 h-4 ml-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="dropdown-menu" class="hidden mt-1 ml-4 flex-col space-y-1">
+            <a href="arsip-surat-masuk.html" class="block px-4 py-2 rounded-lg hover:bg-blue-100">📥 Surat Masuk</a>
+            <a href="arsip-surat-keluar.html" class="block px-4 py-2 rounded-lg bg-blue-200">📤 Surat Keluar</a>
+            <a href="disposisi.html" class="block px-4 py-2 rounded-lg hover:bg-blue-100">📑 Disposisi Surat</a>
+          </div>
+        </div>
+        <a href="tambah-surat.html" class="block px-4 py-2 rounded-lg hover:bg-blue-100">➕ Tambah Surat</a>
+        <a href="laporan.html" class="block px-4 py-2 rounded-lg hover:bg-blue-100">📊 Laporan</a>
+      </nav>
+    </div>
+    <div class="px-4 py-4 border-t border-gray-200 flex justify-between items-center">
+      <button onclick="logout()" class="text-sm text-gray-600 hover:text-blue-600">🌗 Mode</button>
+      <button onclick="logout()" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold">📤 Surat Keluar</h1>
+      <a href="tambah-surat.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">➕ Tambah Surat</a>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded-lg shadow-md">
+        <thead class="bg-blue-600 text-white">
+          <tr>
+            <th class="py-3 px-4 text-left">No</th>
+            <th class="py-3 px-4 text-left">Nomor Surat</th>
+            <th class="py-3 px-4 text-left">Tanggal</th>
+            <th class="py-3 px-4 text-left">Tujuan</th>
+            <th class="py-3 px-4 text-left">Perihal</th>
+            <th class="py-3 px-4 text-left">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700">
+          <tr class="border-b">
+            <td class="py-3 px-4">1</td>
+            <td class="py-3 px-4">SK/001/2025</td>
+            <td class="py-3 px-4">2025-08-01</td>
+            <td class="py-3 px-4">Kwarran Sukorame</td>
+            <td class="py-3 px-4">Permohonan Kerja Sama</td>
+            <td class="py-3 px-4 space-x-2">
+              <button class="px-3 py-1 bg-yellow-400 text-white rounded hover:bg-yellow-500">Edit</button>
+              <button class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">Hapus</button>
+            </td>
+          </tr>
+          <!-- Tambah data lainnya di sini -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6">
+      <a href="index.html" class="text-blue-600 hover:underline">← Kembali ke Dashboard</a>
+    </div>
+  </main>
+
+  <script>
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "login.html";
+    }
+
+    function toggleDropdown() {
+      const menu = document.getElementById("dropdown-menu");
+      const icon = document.getElementById("dropdown-icon");
+      menu.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180");
+    }
+  </script>
+</body>
+</html>

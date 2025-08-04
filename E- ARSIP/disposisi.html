@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lembar Disposisi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #disposisi-box, #disposisi-box * {
+        visibility: visible;
+      }
+      #disposisi-box {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+    .table-cell {
+      border: 1px solid #d1d5db;
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 p-8 text-gray-900">
+
+  <div id="disposisi-box" class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md border">
+    <div class="text-center mb-6">
+      <h2 class="text-xl font-bold uppercase">Lembar Disposisi</h2>
+      <p class="text-sm">Kwartir Ranting Gerakan Pramuka Pule</p>
+    </div>
+
+    <form id="formDisposisi">
+      <table class="w-full text-sm border-collapse mb-6">
+        <tr>
+          <td class="table-cell w-1/3 font-medium">Nomor Surat</td>
+          <td class="table-cell"><input type="text" id="nomorSurat" name="nomorSurat" readonly class="w-full p-1" /></td>
+        </tr>
+        <tr>
+          <td class="table-cell font-medium">Tanggal Diterima</td>
+          <td class="table-cell"><input type="date" name="tanggalDiterima" required class="w-full p-1" /></td>
+        </tr>
+        <tr>
+          <td class="table-cell font-medium">Tanggal Surat</td>
+          <td class="table-cell"><input type="date" name="tanggalSurat" class="w-full p-1" /></td>
+        </tr>
+        <tr>
+          <td class="table-cell font-medium">Asal Surat</td>
+          <td class="table-cell"><input type="text" name="asalSurat" class="w-full p-1" /></td>
+        </tr>
+        <tr>
+          <td class="table-cell font-medium">Perihal</td>
+          <td class="table-cell"><input type="text" name="perihal" class="w-full p-1" /></td>
+        </tr>
+      </table>
+
+      <h3 class="font-semibold mb-2">Isi Ringkas:</h3>
+      <textarea name="isiRingkas" rows="3" class="w-full border p-2 mb-4" required></textarea>
+
+      <h3 class="font-semibold mb-2">Diteruskan Kepada:</h3>
+      <textarea name="diteruskanKepada" rows="2" class="w-full border p-2 mb-4" required></textarea>
+
+      <h3 class="font-semibold mb-2">Instruksi / Informasi:</h3>
+      <textarea name="instruksi" rows="3" class="w-full border p-2 mb-4" required></textarea>
+    </form>
+  </div>
+
+  <!-- Tombol Aksi -->
+  <div class="max-w-4xl mx-auto mt-6 flex justify-between">
+    <a href="arsip-surat-masuk.html" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">← Kembali</a>
+    <div>
+      <button onclick="window.print()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mr-2">🖨️ Cetak</button>
+      <button onclick="simpanDisposisi()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">💾 Simpan</button>
+    </div>
+  </div>
+
+  <script>
+    // Isi nomor surat dari localStorage
+    document.getElementById('nomorSurat').value = localStorage.getItem('nomorSurat') || '';
+
+    function simpanDisposisi() {
+      const form = document.getElementById("formDisposisi");
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log("Disposisi disimpan:", data);
+      alert("✅ Disposisi berhasil disimpan!");
+    }
+  </script>
+</body>
+</html>
